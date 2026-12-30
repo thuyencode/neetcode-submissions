@@ -1,0 +1,33 @@
+func threeSum(nums []int) (output [][]int) {
+	sort.Ints(nums)
+
+	for i := range nums {
+		if nums[i] > 0 {
+			break
+		}
+
+		if i > 0 && nums[i] == nums[i - 1] {
+			continue
+		}
+
+		j, k := i + 1, len(nums) - 1
+		for j < k {
+			sum := nums[i] + nums[j] + nums[k]
+
+			if sum < 0 {
+				j++
+			} else if sum > 0 {
+				k--
+			} else {
+				output = append(output, []int{nums[i], nums[j], nums[k]})
+				j++
+				
+				for j < k && nums[j] == nums[j - 1] {
+					j++
+				}
+			}
+		}
+	}
+
+	return
+}
